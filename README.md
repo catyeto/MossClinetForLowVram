@@ -3,7 +3,9 @@
 
 A lightweight Windows desktop client designed for `MOSS-Transcribe-Diarize` servers running on **8GB VRAM GPUs (e.g., RTX 2070 / 3060 / 4060)**. It prevents CUDA Out-Of-Memory (OOM) errors and token truncation on long recordings by splitting media locally via FFmpeg, batch-queuing chunks to the server, syncing speaker aliases edited in the WebUI, and merging shifted timestamps into unified `.srt` and `.txt` transcripts.
 
-The repository does not include the FFmpeg binaries or the MSI installer. The application source and documentation are MIT-licensed; FFmpeg and its dependencies are third-party software with separate licenses (see `Runtime/LICENSE`).
+This project does not modify, quantize, or fine-tune the model. It helps run long recordings with limited VRAM by splitting them into smaller jobs and queueing them for a MOSS server; actual VRAM requirements depend on the server and model settings.
+
+The source tree excludes FFmpeg binaries and the MSI installer. The application source and documentation are MIT-licensed; FFmpeg and its dependencies are third-party software with separate licenses (see `Runtime/LICENSE`).
 
 ---
 
@@ -15,6 +17,13 @@ The repository does not include the FFmpeg binaries or the MSI installer. The ap
   1. **Batch Queue Upload**: Uploads time-indexed chunks (e.g., `01_recording_00m00s.wav`) to the server queue in seconds.
   2. **WebUI Proofreading**: Edit transcription text and per-chunk speaker labels (`S01`, `S02`) directly in the MOSS WebUI to prevent speaker ID collisions across chunks.
   3. **Merged Export**: Pulls proofread segments and speaker mappings, strips inline `[0.01][S01]` tags, offsets timestamps accurately, and exports merged `.srt` and `.txt` files.
+
+---
+
+## Model & FFmpeg Downloads
+
+* **MOSS-Transcribe-Diarize**: [Project and server code](https://github.com/OpenMOSS/MOSS-Transcribe-Diarize) · [Model weights](https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize)
+* **FFmpeg / FFprobe**: [Official download page](https://ffmpeg.org/download.html) · [Windows builds](https://www.gyan.dev/ffmpeg/builds/)
 
 ---
 

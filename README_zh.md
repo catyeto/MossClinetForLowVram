@@ -2,7 +2,9 @@
 
 专为 **8GB 显存显卡（如 RTX 2070 / 3060 / 4060）** 部署的 `MOSS-Transcribe-Diarize` 服务端设计的 Windows 桌面客户端。解决长会议录音直接推理易触发 OOM（显存溢出）或 Token 截断的问题，实现本地无损切片、批量队列推送、WebUI 校对联动以及跨分段说话人映射合并导出。
 
-本仓库不包含 FFmpeg 可执行文件或 MSI 安装包。应用源码和文档采用 MIT 许可证；FFmpeg 及其依赖为单独许可的第三方软件，详见 `Runtime/LICENSE`。
+本项目不修改、量化或微调模型，而是通过长音频切片和任务排队，降低每次提交给 MOSS 服务端的处理负荷，帮助显存有限的设备使用该模型；实际显存需求取决于服务端和模型配置。
+
+源码仓库不包含 FFmpeg 可执行文件或 MSI 安装包。应用源码和文档采用 MIT 许可证；FFmpeg 及其依赖为单独许可的第三方软件，详见 `Runtime/LICENSE`。
 
 ---
 
@@ -14,6 +16,13 @@
   1. **批量推送排队**：切片带顺序编号与时间前缀（如 `01_会议录音_00m00s.wav`）一次性推入服务端推理队列。
   2. **WebUI 人工校对**：在浏览器打开 MOSS WebUI 逐段修改错别字与每段独立出现的说话人标签（解决不同切片中 `S01` 对应不同人物的串号问题）。
   3. **一键时间轴重排与合并导出**：自动读取 WebUI 保存的人物映射表，清洗内嵌浮点时间戳 `[0.01][S01]`，累加切片偏移秒数，合并导出完整的 `.srt` 字幕与带时间戳的 `.txt` 文稿。
+
+---
+
+## 模型与 FFmpeg 下载
+
+* **MOSS-Transcribe-Diarize**：[项目与服务端代码](https://github.com/OpenMOSS/MOSS-Transcribe-Diarize) · [模型权重下载](https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize)
+* **FFmpeg / FFprobe**：[FFmpeg 官方下载页](https://ffmpeg.org/download.html) · [Windows 版本](https://www.gyan.dev/ffmpeg/builds/)
 
 ---
 
