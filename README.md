@@ -1,4 +1,3 @@
-```markdown
 # MOSS Long-Audio Chunking & Collaborative Diarization Client
 
 A lightweight Windows desktop client designed for `MOSS-Transcribe-Diarize` servers running on **8GB VRAM GPUs (e.g., RTX 2070 / 3060 / 4060)**. It prevents CUDA Out-Of-Memory (OOM) errors and token truncation on long recordings by splitting media locally via FFmpeg, batch-queuing chunks to the server, syncing speaker aliases edited in the WebUI, and merging shifted timestamps into unified `.srt` and `.txt` transcripts.

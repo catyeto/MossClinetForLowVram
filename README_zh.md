@@ -63,3 +63,4 @@ Windows x64 预编译安装包见 [v0.1 Release](https://github.com/catyeto/Moss
   "chunk_seconds": "300",
   "ffmpeg_path": "C:\\Program Files\\MOSS-Audio-Client\\runtime\\bin\\ffmpeg.exe"
 }
+```
