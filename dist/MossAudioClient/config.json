@@ -1,0 +1,14 @@
+{
+  "language": "en",
+  "server_ip": "127.0.0.1",
+  "server_port": "7860",
+  "api_endpoint": "/api/jobs",
+  "upload_field": "file",
+  "chunk_seconds": "300",
+  "discovered_endpoints": [
+    "/api/jobs",
+    "/api/jobs/{job_id}/rerun",
+    "/api/jobs/{job_id}/segments/split-long",
+    "/api/jobs/{job_id}/render"
+  ]
+}

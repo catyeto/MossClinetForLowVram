@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+
+  <Package Name="MOSS Audio Transcription Client"
+           Manufacturer="EndoVista / DoImDesign"
+           Version="1.1.0.0"
+           UpgradeCode="B8E4A912-3F7C-4D21-9A6E-1C5B8F0D4E2A"
+           Scope="perMachine">
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <!-- Enable installation directory selection UI -->
+    <ui:WixUI Id="WixUI_InstallDir" InstallDirectory="INSTALLFOLDER" />
+
+    <!-- Default installation folder structure -->
+    <StandardDirectory Id="ProgramFiles6432Folder">
+      <Directory Id="INSTALLFOLDER" Name="MOSS-Audio-Client">
+        <Directory Id="RuntimeFolder" Name="runtime">
+          <Directory Id="BinFolder" Name="bin" />
+        </Directory>
+        <Directory Id="LocalesFolder" Name="locales" />
+      </Directory>
+    </StandardDirectory>
+
+    <!-- Start Menu shortcut folder -->
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="ApplicationProgramsFolder" Name="MOSS Audio Client" />
+    </StandardDirectory>
+
+    <!-- Desktop shortcut -->
+    <StandardDirectory Id="DesktopFolder" />
+
+    <!-- Main executable and shortcuts -->
+    <ComponentGroup Id="ProductComponents" Directory="INSTALLFOLDER">
+      <Component Id="MainExecutable" Guid="D1A2B3C4-E5F6-4789-9012-3456789ABCDE">
+        <File Id="MossClientExe" Source="dist\MossAudioClient\MossAudioClient.exe" KeyPath="yes">
+          <Shortcut Id="StartMenuShortcut"
+                    Directory="ApplicationProgramsFolder"
+                    Name="MOSS Audio Client"
+                    WorkingDirectory="INSTALLFOLDER"
+                    Advertise="yes" />
+          <Shortcut Id="DesktopShortcut"
+                    Directory="DesktopFolder"
+                    Name="MOSS Audio Client"
+                    WorkingDirectory="INSTALLFOLDER"
+                    Advertise="yes" />
+        </File>
+        <RemoveFolder Id="CleanAppProgramsFolder" Directory="ApplicationProgramsFolder" On="uninstall" />
+      </Component>
+    </ComponentGroup>
+
+    <!-- PyInstaller internal dependencies (_internal folder) -->
+    <ComponentGroup Id="PyInstallerDependencies" Directory="INSTALLFOLDER">
+      <Files Include="dist\MossAudioClient\**">
+        <Exclude Files="dist\MossAudioClient\MossAudioClient.exe" />
+      </Files>
+    </ComponentGroup>
+
+    <!-- Bundled FFmpeg & FFprobe -->
+    <ComponentGroup Id="FFmpegComponents" Directory="BinFolder">
+      <Component Id="FFmpegBinaries" Guid="F9E8D7C6-B5A4-4321-8765-43210FEDCBA9">
+        <File Id="FfmpegExe" Source="runtime\bin\ffmpeg.exe" KeyPath="yes" />
+        <File Id="FfprobeExe" Source="runtime\bin\ffprobe.exe" />
+      </Component>
+    </ComponentGroup>
+
+    <!-- Bundled bilingual locale JSON files -->
+    <ComponentGroup Id="LocaleComponents" Directory="LocalesFolder">
+      <Files Include="locales\*.json" />
+    </ComponentGroup>
+
+    <Feature Id="ProductFeature" Title="MOSS Audio Client &amp; FFmpeg Engine" Level="1">
+      <ComponentGroupRef Id="ProductComponents" />
+      <ComponentGroupRef Id="PyInstallerDependencies" />
+      <ComponentGroupRef Id="FFmpegComponents" />
+      <ComponentGroupRef Id="LocaleComponents" />
+    </Feature>
+  </Package>
+</Wix>
