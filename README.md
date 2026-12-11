@@ -7,6 +7,8 @@ This project does not modify, quantize, or fine-tune the model. It helps run lon
 
 The source tree excludes FFmpeg binaries and the MSI installer. The application source and documentation are MIT-licensed; FFmpeg and its dependencies are third-party software with separate licenses (see `Runtime/LICENSE`).
 
+![MOSS client English interface](docs/images/moss-client-en.png)
+
 ---
 
 ## Key Features

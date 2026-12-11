@@ -6,6 +6,8 @@
 
 源码仓库不包含 FFmpeg 可执行文件或 MSI 安装包。应用源码和文档采用 MIT 许可证；FFmpeg 及其依赖为单独许可的第三方软件，详见 `Runtime/LICENSE`。
 
+![MOSS 客户端中文界面](docs/images/moss-client-zh.png)
+
 ---
 
 ## 核心功能
