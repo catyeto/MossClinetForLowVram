@@ -64,3 +64,9 @@ Windows x64 预编译安装包见 [v0.1 Release](https://github.com/catyeto/Moss
   "ffmpeg_path": "C:\\Program Files\\MOSS-Audio-Client\\runtime\\bin\\ffmpeg.exe"
 }
 ```
+
+---
+
+## Star 历史
+
+[![Star 历史趋势图](https://api.star-history.com/svg?repos=catyeto/MossClinetForLowVram&type=Date)](https://star-history.com/#catyeto/MossClinetForLowVram&Date)

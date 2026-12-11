@@ -64,3 +64,9 @@ Stored in the application root directory and updated automatically on save or ru
   "ffmpeg_path": "C:\\Program Files\\MOSS-Audio-Client\\runtime\\bin\\ffmpeg.exe"
 }
 ```
+
+---
+
+## Star History
+
+[![Star History Chart](https://api.star-history.com/svg?repos=catyeto/MossClinetForLowVram&type=Date)](https://star-history.com/#catyeto/MossClinetForLowVram&Date)
