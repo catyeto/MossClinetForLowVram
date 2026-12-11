@@ -33,7 +33,9 @@
 2. **右键以管理员身份运行** `enable_lan_server.bat`，脚本会自动将监听地址改为 `0.0.0.0` 并放行防火墙 **TCP 7860** 端口，同时显示服务端局域网 IP。
 3. 启动服务端的 `启动MOSS字幕工具.bat`。
 
-### 第二步：从源码运行客户端
+### 第二步：安装或从源码运行客户端
+Windows x64 预编译安装包见 [v0.1 Release](https://github.com/catyeto/MossClinetForLowVram/releases/tag/v0.1)。安装包不包含 FFmpeg；安装后请下载 FFmpeg 并在客户端中指定 `ffmpeg.exe` 路径。
+
 1. 安装 Python 依赖：`pip install requests`。
 2. 单独获取 FFmpeg，并在客户端中设置 `ffmpeg.exe` 路径。
 3. 运行 `python moss_gui_client.py`，输入服务端局域网 IP（本机部署可填 `127.0.0.1`）与端口 `7860`，点击 **探测接口** 确认连通。

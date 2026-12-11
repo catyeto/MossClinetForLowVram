@@ -17,9 +17,6 @@
     <!-- Default installation folder structure -->
     <StandardDirectory Id="ProgramFiles6432Folder">
       <Directory Id="INSTALLFOLDER" Name="MOSS-Audio-Client">
-        <Directory Id="RuntimeFolder" Name="runtime">
-          <Directory Id="BinFolder" Name="bin" />
-        </Directory>
         <Directory Id="LocalesFolder" Name="locales" />
       </Directory>
     </StandardDirectory>
@@ -54,16 +51,9 @@
     <!-- PyInstaller internal dependencies (_internal folder) -->
     <ComponentGroup Id="PyInstallerDependencies" Directory="INSTALLFOLDER">
       <Files Include="dist\MossAudioClient\**">
+        <Exclude Files="dist\MossAudioClient\locales\**" />
         <Exclude Files="dist\MossAudioClient\MossAudioClient.exe" />
       </Files>
-    </ComponentGroup>
-
-    <!-- Bundled FFmpeg & FFprobe -->
-    <ComponentGroup Id="FFmpegComponents" Directory="BinFolder">
-      <Component Id="FFmpegBinaries" Guid="F9E8D7C6-B5A4-4321-8765-43210FEDCBA9">
-        <File Id="FfmpegExe" Source="runtime\bin\ffmpeg.exe" KeyPath="yes" />
-        <File Id="FfprobeExe" Source="runtime\bin\ffprobe.exe" />
-      </Component>
     </ComponentGroup>
 
     <!-- Bundled bilingual locale JSON files -->
@@ -71,10 +61,9 @@
       <Files Include="locales\*.json" />
     </ComponentGroup>
 
-    <Feature Id="ProductFeature" Title="MOSS Audio Client &amp; FFmpeg Engine" Level="1">
+    <Feature Id="ProductFeature" Title="MOSS Audio Client" Level="1">
       <ComponentGroupRef Id="ProductComponents" />
       <ComponentGroupRef Id="PyInstallerDependencies" />
-      <ComponentGroupRef Id="FFmpegComponents" />
       <ComponentGroupRef Id="LocaleComponents" />
     </Feature>
   </Package>

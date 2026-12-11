@@ -30,14 +30,12 @@ pip install --upgrade requests pyinstaller
 
 ## 三、 外部二进制与本地资源依赖
 
-本仓库不分发 FFmpeg 二进制文件或 MSI 安装包。若要构建 MSI，请先自行准备以下文件；构建脚本会将它们封装进安装包。FFmpeg 构建启用了 GPL 组件，分发其二进制时须遵守对应许可证要求；许可证文本见 `Runtime/LICENSE`。
+MSI 安装包不会捆绑 FFmpeg。客户端的音视频切片和时长探测功能需要外部的 FFmpeg 与 FFprobe；用户需自行下载，并在客户端中设置 `ffmpeg.exe` 路径（`ffprobe.exe` 放在同一目录或加入 PATH）。
 
-### 1. FFmpeg 音视频处理引擎（必须）
-* **存放路径**：
-  * `runtime/bin/ffmpeg.exe`
-  * `runtime/bin/ffprobe.exe`
-* **用途说明**：客户端在本地读取音视频总时长，并将长音频无损切分为 16kHz 单声道 WAV 片段（避免 8GB 显存显卡推理溢出）。
-* **获取来源**：可直接从 `MOSS-Transcribe-Diarize-Windows-Portable\runtime\ffmpeg\bin\` 目录中复制，或前往 [FFmpeg Builds](https://www.gyan.dev/ffmpeg/builds/) 下载 `release-essentials` 压缩包提取。
+### 1. FFmpeg 音视频处理引擎（运行时需要，不随 MSI 分发）
+* **用途说明**：读取音视频时长，并将长音频切分为 16kHz 单声道 WAV 片段。
+* **获取来源**：[FFmpeg 官方下载页](https://ffmpeg.org/download.html)；Windows 构建可从 [Gyan.dev FFmpeg Builds](https://www.gyan.dev/ffmpeg/builds/) 获取。
+* **许可说明**：FFmpeg 构建及其依赖有各自的许可要求。请在自行下载或分发二进制时遵守对应条款。
 
 ### 2. 多语言包资源（自动生成 / 可扩展）
 * **存放路径**：
@@ -74,10 +72,6 @@ MossClinetForLowVram/
 ├── moss_gui_client.py          # 客户端主程序源码
 ├── Product.wxs                 # WiX v5 MSI 安装包结构定义文件
 ├── build_msi.ps1               # 一键自动化构建 PowerShell 脚本
-├── runtime/
-│   └── bin/
-│       ├── ffmpeg.exe          # [必须] 音频切片工具
-│       └── ffprobe.exe         # [必须] 媒体时长探测工具
 └── locales/                    # [自动生成] 界面多语言资源目录
     ├── zh.json
     └── en.json
@@ -101,4 +95,4 @@ powershell -ExecutionPolicy Bypass -File .\build_msi.ps1
   powershell -ExecutionPolicy Bypass -File "$env:TEMP\dotnet-install.ps1" -Channel 8.0 -InstallDir "$env:ProgramFiles\dotnet"
   ```
 * **`No NuGet sources are defined or enabled`**：执行 `dotnet nuget add source https://api.nuget.org/v3/index.json -n nuget.org` 注册官方源即可。
-* **安装后找不到 FFmpeg**：检查打包前 `runtime/bin/ffmpeg.exe` 与 `ffprobe.exe` 是否均已放入对应目录；安装完成后软件首次启动会自动在安装目录生成 `config.json` 并锁定相对路径。
+* **切片或时长探测时找不到 FFmpeg**：单独下载 FFmpeg/FFprobe，在客户端设置 `ffmpeg.exe` 路径，并确保 `ffprobe.exe` 位于同一目录或 PATH 中。

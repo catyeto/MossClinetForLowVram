@@ -34,7 +34,9 @@ The source tree excludes FFmpeg binaries and the MSI installer. The application 
 2. Right-click `enable_lan_server.bat` and select **Run as administrator**. It configures `start_portable.py` to listen on `0.0.0.0:7860`, opens **TCP port 7860** in Windows Defender Firewall, and displays the server's LAN IPv4 address.
 3. Launch `启动MOSS字幕工具.bat` on the server.
 
-### 2. Run the Client from Source
+### 2. Install or Run the Client
+For the prebuilt Windows x64 installer, see [Release v0.1](https://github.com/catyeto/MossClinetForLowVram/releases/tag/v0.1). The installer does not bundle FFmpeg; set the path to your separately downloaded `ffmpeg.exe` after installation.
+
 1. Install the Python dependencies with `pip install requests`.
 2. Obtain FFmpeg separately, then set the `ffmpeg.exe` path in the client.
 3. Run `python moss_gui_client.py` and enter the server LAN IP and port (`7860`).
